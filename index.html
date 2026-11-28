@@ -63,7 +63,7 @@ const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g,
 /* formatlar */
 const F = {
   int: v => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '),
-  mln: v => Math.abs(v) >= 1e6 ? (Math.round(v / 1e5) / 10).toFixed(1).replace('.', ',') + ' mln' : F.int(v),
+  mln: v => { const a = Math.abs(v), k = (x, d) => (Math.round(x * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d).replace('.', ','); return a >= 1e12 ? k(v / 1e12, 2) + ' trln' : a >= 1e9 ? k(v / 1e9, 2) + ' mlrd' : a >= 1e6 ? k(v / 1e6, 1) + ' mln' : F.int(v); },   // 1 mln dan kam — to'liq so'm
   usd: v => '$' + (Math.round(v * 100) / 100).toFixed(2).replace('.', ','),
   pct: v => (Math.round(v * 10) / 10).toFixed(1).replace('.', ',') + '%',
   d2: v => (Math.round(v * 100) / 100).toFixed(2).replace('.', ',')
